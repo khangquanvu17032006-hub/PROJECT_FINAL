@@ -1,0 +1,88 @@
+/* Mobile-first: 1 column, 10px gap */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+}
+
+figure {
+    margin: 0;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 0;
+    background-color: #fff;
+    color: #000;
+    transition: all 0.3s ease;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Tablet: 772px - 2 columns, circular figures, last figure spans 2 columns */
+@media (min-width: 772px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        border-radius: 50%;
+    }
+
+    figure:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* Large screen: 992px - every 3rd figure spans 2 columns, remove border radius */
+@media (min-width: 992px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        border-radius: 0;
+    }
+
+    figure:nth-child(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* Prefers reduced motion: remove scroll behavior */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Dark color scheme */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+    }
+
+    figure {
+        background-color: #1e1e1e;
+        color: #ffeb99;
+        border-color: black;
+    }
+
+    h1 {
+        color: #ffeb99;
+    }
+}
+
+/* Light color scheme (default, no media query needed) */
+body {
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0;
+}
